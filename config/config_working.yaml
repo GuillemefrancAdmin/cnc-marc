@@ -1,0 +1,83 @@
+board: "MKS-DLC32 V2.1"
+name: "Vevor 3040 CNC"
+
+kinematics:
+  Cartesian:
+
+stepping:
+  engine: I2S_STREAM
+  idle_ms: 255
+  pulse_us: 6
+  dir_delay_us: 1
+  disable_delay_us: 0
+
+axes:
+  shared_stepper_disable_pin: I2SO.0
+  x:
+    steps_per_mm: 3193.000
+    max_rate_mm_per_min: 400
+    acceleration_mm_per_sec2: 100.000
+    max_travel_mm: 300.000
+    homing:
+      cycle: 2
+      positive_direction: false
+      mpos_mm: 0.000
+      feed_mm_per_min: 200.000
+      seek_mm_per_min: 500.000
+    motor0:
+      limit_neg_pin: gpio.36:low
+      stepstick:
+        step_pin: I2SO.1
+        direction_pin: I2SO.2
+
+  y:
+    steps_per_mm: 3193.000
+    max_rate_mm_per_min: 400.000
+    acceleration_mm_per_sec2: 100.000
+    max_travel_mm: 400.000
+    homing:
+      cycle: 2
+      positive_direction: false
+      mpos_mm: 0.000
+      feed_mm_per_min: 200.000
+      seek_mm_per_min: 500.000
+    motor0:
+      limit_neg_pin: gpio.35:low
+      stepstick:
+        step_pin: I2SO.5
+        direction_pin: I2SO.6
+
+  z:
+    steps_per_mm: 3193.000
+    max_rate_mm_per_min: 200.000
+    acceleration_mm_per_sec2: 50.000
+    max_travel_mm: 80.000
+    homing:
+      cycle: 1
+      positive_direction: false
+      mpos_mm: 80.000
+      feed_mm_per_min: 200.000
+      seek_mm_per_min: 400.000
+    motor0:
+      limit_neg_pin: gpio.34:low
+      stepstick:
+        step_pin: I2SO.3
+        direction_pin: I2SO.4
+
+i2so:
+  bck_pin: gpio.16
+  data_pin: gpio.21
+  ws_pin: gpio.17
+
+spi:
+  miso_pin: gpio.12
+  mosi_pin: gpio.13
+  sck_pin: gpio.14
+
+sdcard:
+  cs_pin: gpio.15
+
+# Simplified Spindle
+PWM:
+  pwm_hz: 5000
+  output_pin: gpio.32
